@@ -19,6 +19,14 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        bancamiga: {
+          azul: "hsl(var(--bancamiga-azul))",
+          "azul-oscuro": "hsl(var(--bancamiga-azul-oscuro))",
+          verde: "hsl(var(--bancamiga-verde))",
+          "verde-hover": "hsl(var(--bancamiga-verde-hover))",
+          lima: "hsl(var(--bancamiga-lima))",
+          gris: "hsl(var(--bancamiga-gris))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -81,9 +89,28 @@ export default {
           },
         },
       },
+      backgroundImage: {
+        "gradient-bancamiga": "var(--gradient-bancamiga)",
+        "gradient-welcome": "var(--gradient-welcome)",
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        elevated: "var(--shadow-elevated)",
+        button: "var(--shadow-button)",
+      },
+      fontFamily: {
+        sans: ["Roboto", "system-ui", "sans-serif"],
+      },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      } as any,
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.5s ease",
       },
     },
   },

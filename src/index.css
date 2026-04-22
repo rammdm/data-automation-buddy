@@ -8,8 +8,16 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    /* Bancamiga brand */
+    --bancamiga-azul-oscuro: 210 100% 20%;     /* #003366 */
+    --bancamiga-azul: 209 100% 26%;            /* #004a87 */
+    --bancamiga-verde: 79 100% 32%;            /* #66a100 */
+    --bancamiga-verde-hover: 80 100% 26%;      /* #558700 */
+    --bancamiga-lima: 71 100% 50%;             /* #d4ff00 */
+    --bancamiga-gris: 210 33% 97%;             /* #f4f7f9 */
+
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 210 100% 15%;
 
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -17,26 +25,33 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 209 100% 26%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 79 100% 32%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 33% 95%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 79 100% 32%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 209 100% 26%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Gradients & shadows */
+    --gradient-bancamiga: linear-gradient(135deg, hsl(210 100% 10%), hsl(209 100% 26%));
+    --gradient-welcome: linear-gradient(135deg, hsl(210 100% 10%), hsl(209 100% 26%));
+    --shadow-card: 0 5px 20px hsl(210 100% 15% / 0.1);
+    --shadow-elevated: 0 15px 35px hsl(210 100% 15% / 0.25);
+    --shadow-button: 0 4px 12px hsl(79 100% 32% / 0.35);
 
     --sidebar-background: 0 0% 98%;
 
