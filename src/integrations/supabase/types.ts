@@ -14,16 +14,135 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      abonos: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          estado: string
+          id: string
+          id_cliente: string
+          lote_id: string | null
+          monto: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          estado?: string
+          id?: string
+          id_cliente: string
+          lote_id?: string | null
+          monto: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          estado?: string
+          id?: string
+          id_cliente?: string
+          lote_id?: string | null
+          monto?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "abonos_lote_fk"
+            columns: ["lote_id"]
+            isOneToOne: false
+            referencedRelation: "lotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lotes: {
+        Row: {
+          cantidad_transacciones: number
+          codigo: string
+          created_at: string
+          created_by: string | null
+          estado: string
+          fecha_proceso: string
+          id: string
+          monto_total: number
+        }
+        Insert: {
+          cantidad_transacciones?: number
+          codigo: string
+          created_at?: string
+          created_by?: string | null
+          estado?: string
+          fecha_proceso?: string
+          id?: string
+          monto_total?: number
+        }
+        Update: {
+          cantidad_transacciones?: number
+          codigo?: string
+          created_at?: string
+          created_by?: string | null
+          estado?: string
+          fecha_proceso?: string
+          id?: string
+          monto_total?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          cargo: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          username: string
+        }
+        Insert: {
+          cargo?: string | null
+          created_at?: string
+          full_name?: string | null
+          id: string
+          username: string
+        }
+        Update: {
+          cargo?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_email_for_username: { Args: { _username: string }; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "operador"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +269,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "operador"],
+    },
   },
 } as const
