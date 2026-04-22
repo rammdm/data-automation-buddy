@@ -22,7 +22,7 @@ export async function signUpWithUsername(params: {
   const email = usernameToEmail(params.username);
   const { data, error } = await supabase.auth.signUp({
     email,
-    password,
+    password: params.password,
     options: {
       emailRedirectTo: `${window.location.origin}/`,
       data: {
